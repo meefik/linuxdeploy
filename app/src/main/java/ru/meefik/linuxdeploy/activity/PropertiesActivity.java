@@ -17,10 +17,12 @@ public class PropertiesActivity extends AppCompatActivity {
         PrefStore.setLocale(this);
         setContentView(R.layout.activity_preference);
 
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.frame_layout, new PropertiesFragment())
-                .commit();
+        if (savedInstanceState == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.frame_layout, new PropertiesFragment())
+                    .commit();
+        }
 
         // Restore from conf file if open from main activity
         if (getIntent().getBooleanExtra("restore", false)) {
